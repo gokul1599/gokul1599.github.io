@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Campus Voice | Your Campus. Your Language. Your Voice.
+    </title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- YOUR CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+
+    <!-- LUCIDE -->
+
+    <script
+        src="https://unpkg.com/lucide@latest"
+    ></script>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+
+            <div class="brand-logo">
+
+                <i data-lucide="audio-lines"></i>
+
+            </div>
+
+
+            <div>
+
+                <h2>
+                    Campus<span>Voice</span>
+                </h2>
+
+                <small>
+                    AI Campus Assistant
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <nav class="nav">
+
+
+            <p class="nav-title">
+                MAIN
+            </p>
+
+
+            <a
+                href="#"
+                class="nav-item active"
+            >
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="#translator"
+                class="nav-item"
+            >
+
+                <i data-lucide="languages"></i>
+
+                <span>
+                    Translator
+                </span>
+
+            </a>
+
+
+            <a
+                href="#schedule"
+                class="nav-item"
+            >
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>
+                    Schedule
+                </span>
+
+            </a>
+
+
+            <a
+                href="#events"
+                class="nav-item"
+            >
+
+                <i data-lucide="sparkles"></i>
+
+                <span>
+                    Events
+                </span>
+
+            </a>
+
+
+            <a
+                href="#query"
+                class="nav-item"
+            >
+
+                <i data-lucide="message-circle-question"></i>
+
+                <span>
+                    Ask Campus
+                </span>
+
+            </a>
+
+
+
+            <p class="nav-title">
+                PERSONAL
+            </p>
+
+
+            <button
+                type="button"
+                class="nav-item sidebar-nav-button"
+                onclick="document.getElementById('notificationBtn')?.click()"
+            >
+
+                <i data-lucide="bell"></i>
+
+                <span>
+                    Notifications
+                </span>
+
+                <b class="notification-count">
+                    3
+                </b>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-item sidebar-nav-button"
+                onclick="openSettings()"
+            >
+
+                <i data-lucide="settings"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+
+        <!-- AI CARD -->
+
+        <div class="ai-card">
+
+
+            <div class="ai-icon">
+
+                <i data-lucide="bot"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Campus AI
+                </strong>
+
+                <p>
+                    Ready to help you.
+                </p>
+
+            </div>
+
+
+            <span class="online-dot"></span>
+
+
+        </div>
+
+
+
+        <!-- USER -->
+
+        <div class="user-mini">
+
+
+            <div class="avatar">
+                GK
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Gokul Karpurapu
+                </strong>
+
+                <span>
+                    Group A
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="more-settings"
+                onclick="openSettings()"
+                aria-label="Open settings"
+            >
+
+                <i data-lucide="more-horizontal"></i>
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div class="mobile-brand">
+
+
+                <div class="brand-logo">
+
+                    <i data-lucide="audio-lines"></i>
+
+                </div>
+
+
+                <strong>
+                    CampusVoice
+                </strong>
+
+
+            </div>
+
+
+
+            <div class="search-box">
+
+
+                <i data-lucide="search"></i>
+
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search classes, events, or anything..."
+                >
+
+
+                <kbd>
+                    ⌘ K
+                </kbd>
+
+
+            </div>
+
+
+
+            <div class="top-actions">
+
+
+                <!-- THEME -->
+
+                <button
+                    class="icon-button"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle theme"
+                >
+
+                    <i data-lucide="moon"></i>
+
+                </button>
+
+
+
+                <!-- NOTIFICATIONS -->
+
+                <button
+                    class="icon-button notification"
+                    id="notificationBtn"
+                    type="button"
+                    aria-label="Notifications"
+                >
+
+                    <i data-lucide="bell"></i>
+
+                    <span></span>
+
+                </button>
+
+
+
+                <!-- PROFILE -->
+
+                <div
+                    class="profile"
+                    id="profileMenu"
+                >
+
+
+                    <div class="avatar">
+                        GK
+                    </div>
+
+
+                    <div class="profile-info">
+
+
+                        <strong>
+                            Gokul Karpurapu
+                        </strong>
+
+
+                        <span>
+                            Student
+                        </span>
+
+
+                    </div>
+
+
+
+                    <button
+                        type="button"
+                        class="profile-arrow"
+                        id="profileArrow"
+                        aria-label="Open profile menu"
+                    >
+
+                        <i data-lucide="chevron-down"></i>
+
+                    </button>
+
+
+
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+
+                        <div class="profile-dropdown-user">
+
+
+                            <div class="avatar">
+                                GK
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Gokul Karpurapu
+                                </strong>
+
+                                <span>
+                                    Student
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="profile-divider"></div>
+
+
+
+                        <button
+                            type="button"
+                            onclick="openSettings()"
+                        >
+
+                            <i data-lucide="settings"></i>
+
+                            <span>
+                                Settings
+                            </span>
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="signout-button"
+                            onclick="signOut()"
+                        >
+
+                            <i data-lucide="log-out"></i>
+
+                            <span>
+                                Sign Out
+                            </span>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =====================================================
+             CONTENT
+        ====================================================== -->
+
+        <section class="content">
+
+
+            <!-- HERO -->
+
+            <section class="hero">
+
+
+                <div class="hero-content">
+
+
+                    <div class="greeting">
+
+                        <span class="wave">
+                            👋
+                        </span>
+
+                        Good morning, Gokul
+
+                    </div>
+
+
+                    <h1>
+
+                        Your campus,
+
+                        <span>
+                            simplified.
+                        </span>
+
+                    </h1>
+
+
+                    <p>
+
+                        Everything you need for your campus life —
+                        schedules, translations, events and more.
+
+                    </p>
+
+
+                    <a
+                        href="dashboard.html"
+                        class="secondary-button"
+                    >
+
+                        <i data-lucide="calendar"></i>
+
+                        View Schedule
+
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="hero-art">
+
+
+                    <div class="floating-card card-one">
+
+                        <i data-lucide="mic"></i>
+
+                        <span>
+                            Voice Ready
+                        </span>
+
+                    </div>
+
+
+                    <div class="floating-card card-two">
+
+                        <span class="pulse"></span>
+
+                        AI Active
+
+                    </div>
+
+
+                    <div class="hero-illustration">
+
+                        <i data-lucide="languages"></i>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon purple">
+
+                        <i data-lucide="calendar-check-2"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Today's Classes
+                        </span>
+
+                        <strong
+                            id="todayClassCount"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <small>
+                        Today
+                    </small>
+
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon blue">
+
+                        <i data-lucide="clock-3"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Next Class
+                        </span>
+
+                        <strong
+                            id="statNextClass"
+                        >
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <small
+                        id="statNextClassTime"
+                    >
+                        Calculating...
+                    </small>
+
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon orange">
+
+                        <i data-lucide="calendar-heart"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Upcoming Events
+                        </span>
+
+                        <strong>
+                            3
+                        </strong>
+
+                    </div>
+
+
+                    <small>
+                        This week
+                    </small>
+
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon green">
+
+                        <i data-lucide="languages"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Languages
+                        </span>
+
+                        <strong>
+                            6
+                        </strong>
+
+                    </div>
+
+
+                    <small>
+                        Supported
+                    </small>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 SCHEDULE
+            ================================================== -->
+
+            <section
+                class="dashboard-grid"
+            >
+
+
+                <div
+                    class="panel schedule-panel"
+                    id="schedule"
+                >
+
+
+                    <div
+                        class="panel-header"
+                    >
+
+
+                        <div>
+
+
+                            <span
+                                class="eyebrow"
+                                id="todayDate"
+                            >
+                                LOADING...
+                            </span>
+
+
+                            <h2>
+                                Today's Classes
+                            </h2>
+
+
+                        </div>
+
+
+
+                        <a
+                            href="dashboard.html"
+                            class="view-button"
+                        >
+
+                            View full schedule
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <div
+                        class="group-selector"
+                    >
+
+
+                        <label
+                            for="groupSelect"
+                        >
+                            Your Group
+                        </label>
+
+
+                        <select
+                            id="groupSelect"
+                        >
+
+
+                            <option value="A">
+                                2030 Group A
+                            </option>
+
+
+                            <option value="B">
+                                2030 Group B
+                            </option>
+
+
+                            <option value="C">
+                                2030 Group C
+                            </option>
+
+
+                            <option value="D">
+                                2030 Group D
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <div
+                        class="class-list"
+                        id="classList"
+                    >
+
+                        <p>
+                            Loading today's classes...
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- NEXT CLASS -->
+
+                <div
+                    class="panel next-class"
+                >
+
+
+                    <span class="eyebrow">
+                        UP NEXT
+                    </span>
+
+
+                    <h2
+                        id="nextClassName"
+                    >
+                        No more classes
+                    </h2>
+
+
+                    <p
+                        id="nextClassLocation"
+                    >
+                        You're done for today 🎉
+                    </p>
+
+
+
+                    <div
+                        class="countdown"
+                    >
+
+
+                        <span
+                            id="countdownLabel"
+                        >
+                            Schedule complete
+                        </span>
+
+
+                        <strong
+                            id="countdown"
+                        >
+                            -- : -- : --
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <button
+                        type="button"
+                        class="reminder-button"
+                        id="reminderButton"
+                    >
+
+                        <i data-lucide="bell"></i>
+
+                        Set Reminder
+
+                    </button>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 TRANSLATOR
+            ================================================== -->
+
+            <section
+                class="translator-section"
+                id="translator"
+            >
+
+
+                <div
+                    class="section-heading"
+                >
+
+
+                    <div>
+
+
+                        <span class="eyebrow">
+                            AI TRANSLATOR
+                        </span>
+
+
+                        <h2>
+                            Translate with your voice
+                        </h2>
+
+
+                        <p>
+                            Speak or type in your preferred language.
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div
+                    class="translator-grid"
+                >
+
+
+                    <!-- INPUT -->
+
+
+                    <div
+                        class="translation-box"
+                    >
+
+
+                        <div
+                            class="translation-top"
+                        >
+
+
+                            <span>
+                                Input
+                            </span>
+
+
+                            <select
+                                id="sourceLanguage"
+                                aria-label="Source language"
+                            >
+
+
+                                <option value="en">
+                                    English
+                                </option>
+
+
+                                <option value="te">
+                                    Telugu
+                                </option>
+
+
+                                <option value="hi">
+                                    Hindi
+                                </option>
+
+
+                                <option value="kn">
+                                    Kannada
+                                </option>
+
+
+                                <option value="ta">
+                                    Tamil
+                                </option>
+
+
+                                <option value="ml">
+                                    Malayalam
+                                </option>
+
+
+                            </select>
+
+
+                        </div>
+
+
+
+                        <textarea
+                            id="translationInput"
+                            placeholder="Type something here..."
+                            aria-label="Text to translate"
+                        ></textarea>
+
+
+
+                        <button
+                            type="button"
+                            class="mic-button"
+                            id="micButton"
+                        >
+
+
+                            <i data-lucide="mic"></i>
+
+                            Speak
+
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- OUTPUT -->
+
+
+                    <div
+                        class="translation-box result"
+                    >
+
+
+                        <div
+                            class="translation-top"
+                        >
+
+
+                            <span>
+                                Translation
+                            </span>
+
+
+                            <select
+                                id="targetLanguage"
+                                aria-label="Target language"
+                            >
+
+
+                                <option value="te">
+                                    Telugu
+                                </option>
+
+
+                                <option value="en">
+                                    English
+                                </option>
+
+
+                                <option value="hi">
+                                    Hindi
+                                </option>
+
+
+                                <option value="kn">
+                                    Kannada
+                                </option>
+
+
+                                <option value="ta">
+                                    Tamil
+                                </option>
+
+
+                                <option value="ml">
+                                    Malayalam
+                                </option>
+
+
+                            </select>
+
+
+                        </div>
+
+
+
+                        <div
+                            class="translation-result"
+                            id="translationResult"
+                        >
+
+                            Your translation will appear here.
+
+                        </div>
+
+
+
+                        <button
+                            type="button"
+                            class="listen-button"
+                            id="listenButton"
+                            disabled
+                        >
+
+                            <i data-lucide="volume-2"></i>
+
+                            Listen
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="translate-button"
+                    id="translateButton"
+                >
+
+                    <i data-lucide="languages"></i>
+
+                    Translate
+
+                </button>
+
+
+
+                <p
+                    id="translatorStatus"
+                    class="translator-status"
+                    aria-live="polite"
+                ></p>
+
+
+            </section>
+
+
+
+            <!-- EVENTS -->
+
+            <section
+                class="events-section"
+                id="events"
+            >
+
+
+                <div
+                    class="section-heading"
+                >
+
+
+                    <div>
+
+
+                        <span class="eyebrow">
+                            CAMPUS LIFE
+                        </span>
+
+
+                        <h2>
+                            What's happening?
+                        </h2>
+
+
+                        <p>
+                            Don't miss what's happening around campus.
+                        </p>
+
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="view-button"
+                        id="viewAllEventsButton"
+                    >
+
+                        View all events
+
+                        <i data-lucide="arrow-up-right"></i>
+
+                    </button>
+
+
+                </div>
+
+
+
+                <div
+                    class="events-grid"
+                >
+
+
+                    <!-- EVENT 1 -->
+
+
+                    <article
+                        class="event-card"
+                    >
+
+
+                        <div
+                            class="event-image gradient-one"
+                        >
+
+
+                            <div
+                                class="event-date"
+                            >
+
+                                <strong>
+                                    22
+                                </strong>
+
+                                <span>
+                                    AUG
+                                </span>
+
+                            </div>
+
+
+                            <i
+                                data-lucide="code-2"
+                            ></i>
+
+
+                        </div>
+
+
+
+                        <div
+                            class="event-body"
+                        >
+
+
+                            <span class="event-type">
+                                HACKATHON
+                            </span>
+
+
+                            <h3>
+                                Gradient Rush
+                            </h3>
+
+
+                            <p>
+
+                                Build. Create. Compete. An overnight
+                                hackathon for students.
+
+                            </p>
+
+
+                            <div
+                                class="event-meta"
+                            >
+
+
+                                <span>
+
+                                    <i data-lucide="clock"></i>
+
+                                    8:00 PM
+
+                                </span>
+
+
+                                <span>
+
+                                    <i data-lucide="map-pin"></i>
+
+                                    Campus Auditorium
+
+                                </span>
+
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="event-button"
+                            >
+
+                                View Details
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+
+
+                    <!-- EVENT 2 -->
+
+
+                    <article
+                        class="event-card"
+                    >
+
+
+                        <div
+                            class="event-image gradient-two"
+                        >
+
+
+                            <div
+                                class="event-date"
+                            >
+
+                                <strong>
+                                    25
+                                </strong>
+
+                                <span>
+                                    AUG
+                                </span>
+
+                            </div>
+
+
+                            <i data-lucide="users"></i>
+
+
+                        </div>
+
+
+
+                        <div
+                            class="event-body"
+                        >
+
+
+                            <span class="event-type">
+                                COMMUNITY
+                            </span>
+
+
+                            <h3>
+                                Speed Friending
+                            </h3>
+
+
+                            <p>
+
+                                Meet new people and build connections
+                                across your batch.
+
+                            </p>
+
+
+                            <div
+                                class="event-meta"
+                            >
+
+
+                                <span>
+
+                                    <i data-lucide="clock"></i>
+
+                                    4:00 PM
+
+                                </span>
+
+
+                                <span>
+
+                                    <i data-lucide="map-pin"></i>
+
+                                    Main Hall
+
+                                </span>
+
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="event-button"
+                            >
+
+                                View Details
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+
+
+                    <!-- EVENT 3 -->
+
+
+                    <article
+                        class="event-card"
+                    >
+
+
+                        <div
+                            class="event-image gradient-three"
+                        >
+
+
+                            <div
+                                class="event-date"
+                            >
+
+                                <strong>
+                                    28
+                                </strong>
+
+                                <span>
+                                    AUG
+                                </span>
+
+                            </div>
+
+
+                            <i data-lucide="presentation"></i>
+
+
+                        </div>
+
+
+
+                        <div
+                            class="event-body"
+                        >
+
+
+                            <span class="event-type">
+                                LEARNING
+                            </span>
+
+
+                            <h3>
+                                Presentation Skills
+                            </h3>
+
+
+                            <p>
+
+                                Learn how to deliver clear and confident
+                                presentations.
+
+                            </p>
+
+
+                            <div
+                                class="event-meta"
+                            >
+
+
+                                <span>
+
+                                    <i data-lucide="clock"></i>
+
+                                    3:00 PM
+
+                                </span>
+
+
+                                <span>
+
+                                    <i data-lucide="map-pin"></i>
+
+                                    Seminar Hall
+
+                                </span>
+
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="event-button"
+                            >
+
+                                View Details
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ASK CAMPUS
+            ================================================== -->
+
+            <section
+                class="query-section"
+                id="query"
+            >
+
+
+                <div
+                    class="query-content"
+                >
+
+
+                    <div class="query-icon">
+
+                        <i data-lucide="message-circle-question"></i>
+
+                    </div>
+
+
+                    <div>
+
+
+                        <span class="eyebrow">
+                            NEED HELP?
+                        </span>
+
+
+                        <h2>
+                            Ask Campus Voice
+                        </h2>
+
+
+                        <p>
+
+                            Have a question about your classes,
+                            events, campus or anything else?
+
+                        </p>
+
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        onclick="openQuestionModal()"
+                    >
+
+                        Ask a Question
+
+                    </button>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PERSONAL PROFILE
+            ================================================== -->
+
+            <section
+                class="personal-profile"
+            >
+
+
+                <div
+                    class="personal-profile-content"
+                >
+
+
+                    <div
+                        class="personal-profile-avatar"
+                    >
+                        GK
+                    </div>
+
+
+                    <div
+                        class="personal-profile-info"
+                    >
+
+
+                        <span class="eyebrow">
+                            CAMPUS VOICE
+                        </span>
+
+
+                        <h2>
+                            Gokul Karpurapu
+                        </h2>
+
+
+                        <p>
+                            Student · SST 2030
+                        </p>
+
+
+
+                        <div
+                            class="personal-profile-links"
+                        >
+
+
+                            <a
+                                href="mailto:gokulkarpurapu@gmail.com"
+                                class="personal-profile-link"
+                            >
+
+                                <i data-lucide="mail"></i>
+
+                                <span>
+                                    gokulkarpurapu@gmail.com
+                                </span>
+
+                            </a>
+
+
+
+                            <a
+                                href="https://www.linkedin.com/in/gokul-karpurapu-8b234141b/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="personal-profile-link"
+                            >
+
+                                <i data-lucide="linkedin"></i>
+
+                                <span>
+                                    LinkedIn Profile
+                                </span>
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+
+            <footer>
+
+
+                <div>
+
+
+                    <strong>
+                        CampusVoice
+                    </strong>
+
+
+                    <span>
+                        Your Campus. Your Language. Your Voice.
+                    </span>
+
+
+                </div>
+
+
+                <p>
+                    © 2026 Campus Voice · SST 2030
+                </p>
+
+
+            </footer>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     ASK QUESTION MODAL
+========================================================== -->
+
+<div
+    class="question-modal"
+    id="questionModal"
+>
+
+
+    <div
+        class="question-overlay"
+        onclick="closeQuestionModal()"
+    ></div>
+
+
+    <div class="question-box">
+
+
+        <button
+            type="button"
+            class="question-close"
+            onclick="closeQuestionModal()"
+        >
+            &times;
+        </button>
+
+
+        <div class="question-icon">
+            ✦
+        </div>
+
+
+        <div class="question-header">
+
+
+            <span>
+                ASK CAMPUS
+            </span>
+
+
+            <h2>
+                How can we help?
+            </h2>
+
+
+            <p>
+
+                Ask your question and we'll send it directly
+                to the CampusVoice team.
+
+            </p>
+
+
+        </div>
+
+
+        <label
+            for="questionInput"
+        >
+            Your Question
+        </label>
+
+
+        <textarea
+            id="questionInput"
+            placeholder="Type your question here..."
+            maxlength="1000"
+        ></textarea>
+
+
+        <div
+            class="question-footer"
+        >
+
+
+            <span
+                id="questionCounter"
+            >
+                0 / 1000
+            </span>
+
+
+
+            <div
+                class="question-actions"
+            >
+
+
+                <button
+                    type="button"
+                    class="question-cancel"
+                    onclick="closeQuestionModal()"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="question-send"
+                    onclick="sendQuestionEmail()"
+                >
+
+                    <span>
+                        ✉
+                    </span>
+
+                    Send Question
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     NOTIFICATIONS
+========================================================== -->
+
+<div
+    class="notification-panel"
+    id="notificationPanel"
+>
+
+
+    <div
+        class="notification-header"
+    >
+
+
+        <div>
+
+
+            <strong>
+                Notifications
+            </strong>
+
+
+            <small>
+                Latest campus updates
+            </small>
+
+
+        </div>
+
+
+        <button
+            id="clearNotifications"
+            type="button"
+        >
+            Clear
+        </button>
+
+
+    </div>
+
+
+
+    <div
+        class="notification-list"
+        id="notificationList"
+    >
+
+
+        <div class="notification-item">
+
+
+            <div
+                class="notification-icon purple"
+            >
+
+                <i data-lucide="calendar"></i>
+
+            </div>
+
+
+            <div>
+
+
+                <strong>
+                    Class Reminder
+                </strong>
+
+
+                <p>
+                    Your next class starts soon.
+                </p>
+
+
+                <small>
+                    Today
+                </small>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="notification-item">
+
+
+            <div
+                class="notification-icon blue"
+            >
+
+                <i data-lucide="bell"></i>
+
+            </div>
+
+
+            <div>
+
+
+                <strong>
+                    Campus Update
+                </strong>
+
+
+                <p>
+                    Check the latest announcements.
+                </p>
+
+
+                <small>
+                    Today
+                </small>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="notification-item">
+
+
+            <div
+                class="notification-icon green"
+            >
+
+                <i data-lucide="check-circle"></i>
+
+            </div>
+
+
+            <div>
+
+
+                <strong>
+                    Assignment Reminder
+                </strong>
+
+
+                <p>
+                    Check your pending work.
+                </p>
+
+
+                <small>
+                    Yesterday
+                </small>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     SETTINGS
+========================================================== -->
+
+<div
+    class="settings-modal"
+    id="settingsModal"
+>
+
+
+    <div class="settings-box">
+
+
+        <button
+            class="settings-close"
+            type="button"
+            onclick="closeSettings()"
+            aria-label="Close settings"
+        >
+            &times;
+        </button>
+
+
+
+        <div class="settings-header">
+
+
+            <span>
+                CAMPUS VOICE
+            </span>
+
+
+            <h2>
+                Settings
+            </h2>
+
+
+            <p>
+                Manage your preferences.
+            </p>
+
+
+        </div>
+
+
+
+        <!-- APPEARANCE -->
+
+        <div
+            class="settings-option"
+        >
+
+
+            <div>
+
+
+                <strong>
+                    Appearance
+                </strong>
+
+
+                <span>
+                    Switch between light and dark mode.
+                </span>
+
+
+            </div>
+
+
+            <button
+                class="settings-theme-button"
+                id="settingsThemeToggle"
+                type="button"
+            >
+
+
+                <i data-lucide="sun-moon"></i>
+
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- CLASS NOTIFICATION TIMING -->
+
+        <div
+            class="settings-option notification-settings-option"
+        >
+
+
+            <div>
+
+
+                <strong>
+                    Class Notifications
+                </strong>
+
+
+                <span>
+                    Choose when you want to be reminded before class.
+                </span>
+
+
+            </div>
+
+
+            <div
+                class="notification-setting-control"
+            >
+
+
+                <label
+                    for="notificationTiming"
+                    class="notification-timing-label"
+                >
+                    Remind me
+                </label>
+
+
+                <select
+                    id="notificationTiming"
+                    class="notification-timing-select"
+                >
+
+
+                    <option value="0">
+                        At class start
+                    </option>
+
+
+                    <option value="5">
+                        5 minutes before
+                    </option>
+
+
+                    <option
+                        value="10"
+                        selected
+                    >
+                        10 minutes before
+                    </option>
+
+
+                    <option value="15">
+                        15 minutes before
+                    </option>
+
+
+                    <option value="30">
+                        30 minutes before
+                    </option>
+
+
+                    <option value="60">
+                        1 hour before
+                    </option>
+
+
+                </select>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- BROWSER NOTIFICATIONS -->
+
+        <div
+            class="settings-option"
+        >
+
+
+            <div>
+
+
+                <strong>
+                    Browser Notifications
+                </strong>
+
+
+                <span>
+                    Allow CampusVoice to show class reminders.
+                </span>
+
+
+            </div>
+
+
+            <button
+                class="settings-theme-button"
+                type="button"
+                id="settingsNotificationButton"
+            >
+
+
+                <i data-lucide="bell"></i>
+
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- CUSTOM NOTIFICATION SOUND -->
+
+        <div
+            class="settings-option notification-sound-option"
+        >
+
+
+            <div>
+
+
+                <strong>
+                    Notification Sound
+                </strong>
+
+
+                <span>
+                    Choose a sound from your device for class reminders.
+                </span>
+
+
+            </div>
+
+
+            <div
+                class="notification-sound-control"
+            >
+
+
+                <!-- IMPORTANT:
+                     This input opens the normal
+                     Windows/macOS file picker or
+                     Android/iOS file picker.
+                -->
+
+                <input
+                    type="file"
+                    id="notificationSoundFile"
+                    accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac"
+                    class="notification-file-input"
+                >
+
+
+                <!-- LABEL OPENS FILE PICKER -->
+
+                <label
+                    for="notificationSoundFile"
+                    class="settings-sound-button"
+                >
+
+                    <i data-lucide="folder-open"></i>
+
+                    <span>
+                        Choose Sound
+                    </span>
+
+                </label>
+
+
+                <!-- SELECTED FILE -->
+
+                <div
+                    class="selected-sound-name"
+                    id="selectedSoundName"
+                >
+                    No custom sound selected
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div
+                    class="notification-sound-actions"
+                >
+
+
+                    <button
+                        type="button"
+                        class="sound-action-button"
+                        id="testNotificationSound"
+                    >
+
+                        <i data-lucide="play"></i>
+
+                        <span>
+                            Test
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="sound-action-button danger"
+                        id="removeNotificationSound"
+                    >
+
+                        <i data-lucide="trash-2"></i>
+
+                        <span>
+                            Remove
+                        </span>
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script
+    src="script.js"
+></script>
+
+
+</body>
+
+</html>

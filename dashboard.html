@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        CampusVoice | Full Schedule
+    </title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+
+    <!-- LUCIDE -->
+
+    <script
+        src="https://unpkg.com/lucide@latest"
+    ></script>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-logo">
+
+                <i data-lucide="audio-lines"></i>
+
+            </div>
+
+
+            <div>
+
+                <h2>
+                    Campus<span>Voice</span>
+                </h2>
+
+                <small>
+                    AI Campus Assistant
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="nav">
+
+
+            <p class="nav-title">
+                MAIN
+            </p>
+
+
+            <a
+                href="index.html"
+                class="nav-item"
+            >
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="index.html#translator"
+                class="nav-item"
+            >
+
+                <i data-lucide="languages"></i>
+
+                <span>
+                    Translator
+                </span>
+
+            </a>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item active"
+            >
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>
+                    Schedule
+                </span>
+
+            </a>
+
+
+            <a
+                href="index.html#events"
+                class="nav-item"
+            >
+
+                <i data-lucide="sparkles"></i>
+
+                <span>
+                    Events
+                </span>
+
+            </a>
+
+
+            <a
+                href="index.html#query"
+                class="nav-item"
+            >
+
+                <i data-lucide="message-circle-question"></i>
+
+                <span>
+                    Ask Campus
+                </span>
+
+            </a>
+
+
+
+            <p class="nav-title">
+                PERSONAL
+            </p>
+
+
+            <button
+                type="button"
+                class="nav-item sidebar-nav-button"
+                onclick="document.getElementById('notificationBtn')?.click()"
+            >
+
+                <i data-lucide="bell"></i>
+
+                <span>
+                    Notifications
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-item sidebar-nav-button"
+                onclick="openSettings()"
+            >
+
+                <i data-lucide="settings"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+
+        <!-- AI CARD -->
+
+        <div class="ai-card">
+
+            <div class="ai-icon">
+
+                <i data-lucide="bot"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Campus AI
+                </strong>
+
+                <p>
+                    Ready to help you.
+                </p>
+
+            </div>
+
+
+            <span class="online-dot"></span>
+
+        </div>
+
+
+
+        <!-- USER -->
+
+        <div class="user-mini">
+
+
+            <div class="avatar">
+                GK
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Gokul Karpurapu
+                </strong>
+
+                <span>
+                    Group A
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="more-settings"
+                onclick="openSettings()"
+                aria-label="Open settings"
+            >
+
+                <i data-lucide="more-horizontal"></i>
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div class="mobile-brand">
+
+                <div class="brand-logo">
+
+                    <i data-lucide="audio-lines"></i>
+
+                </div>
+
+                <strong>
+                    CampusVoice
+                </strong>
+
+            </div>
+
+
+
+            <div class="search-box">
+
+                <i data-lucide="search"></i>
+
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search classes, events, or anything..."
+                >
+
+
+                <kbd>
+                    ⌘ K
+                </kbd>
+
+            </div>
+
+
+
+            <div class="top-actions">
+
+
+                <!-- THEME -->
+
+                <button
+                    class="icon-button"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle theme"
+                >
+
+                    <i data-lucide="moon"></i>
+
+                </button>
+
+
+
+                <!-- NOTIFICATIONS -->
+
+                <button
+                    class="icon-button notification"
+                    id="notificationBtn"
+                    type="button"
+                    aria-label="Notifications"
+                >
+
+                    <i data-lucide="bell"></i>
+
+                    <span></span>
+
+                </button>
+
+
+
+                <!-- PROFILE -->
+
+                <div
+                    class="profile"
+                    id="profileMenu"
+                >
+
+
+                    <div class="avatar">
+                        GK
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Gokul Karpurapu
+                        </strong>
+
+                        <span>
+                            Student
+                        </span>
+
+                    </div>
+
+
+
+                    <button
+                        type="button"
+                        class="profile-arrow"
+                        id="profileArrow"
+                        aria-label="Open profile menu"
+                    >
+
+                        <i data-lucide="chevron-down"></i>
+
+                    </button>
+
+
+
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+
+                        <div class="profile-dropdown-user">
+
+                            <div class="avatar">
+                                GK
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Gokul Karpurapu
+                                </strong>
+
+                                <span>
+                                    Student
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="profile-divider"></div>
+
+
+
+                        <button
+                            type="button"
+                            onclick="openSettings()"
+                        >
+
+                            <i data-lucide="settings"></i>
+
+                            <span>
+                                Settings
+                            </span>
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="signout-button"
+                            onclick="signOut()"
+                        >
+
+                            <i data-lucide="log-out"></i>
+
+                            <span>
+                                Sign Out
+                            </span>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =====================================================
+             CONTENT
+        ====================================================== -->
+
+        <section class="content">
+
+
+            <div class="schedule-page">
+
+
+                <!-- PAGE TITLE -->
+
+                <div class="schedule-title">
+
+
+                    <div>
+
+                        <span class="eyebrow">
+                            2030 BATCH · TERM 1
+                        </span>
+
+
+                        <h1>
+                            Full Schedule
+                        </h1>
+
+
+                        <p>
+                            Weekly class schedule for 2030 Batch
+                            Groups A, B, C and D.
+                        </p>
+
+                    </div>
+
+
+
+                    <a
+                        href="index.html"
+                        class="back-button"
+                    >
+
+                        <i data-lucide="arrow-left"></i>
+
+                        Back to Dashboard
+
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     GROUP TABS
+                ================================================== -->
+
+                <div class="group-tabs">
+
+
+                    <button
+                        type="button"
+                        class="group-tab active"
+                        data-group="A"
+                    >
+                        Group A
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="group-tab"
+                        data-group="B"
+                    >
+                        Group B
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="group-tab"
+                        data-group="C"
+                    >
+                        Group C
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="group-tab"
+                        data-group="D"
+                    >
+                        Group D
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ONE AND ONLY ONE SCHEDULE TABLE
+                ================================================== -->
+
+                <div class="schedule-card">
+
+
+                    <table class="schedule-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    TIME
+                                </th>
+
+                                <th>
+                                    MONDAY
+                                </th>
+
+                                <th>
+                                    TUESDAY
+                                </th>
+
+                                <th>
+                                    WEDNESDAY
+                                </th>
+
+                                <th>
+                                    THURSDAY
+                                </th>
+
+                                <th>
+                                    FRIDAY
+                                </th>
+
+                                <th>
+                                    SATURDAY
+                                </th>
+
+                                <th>
+                                    SUNDAY
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- JAVASCRIPT FILLS THIS -->
+
+                        <tbody
+                            id="fullScheduleBody"
+                        ></tbody>
+
+
+                    </table>
+
+
+
+                    <!-- LEGEND -->
+
+                    <div class="schedule-legend">
+
+
+                        <div class="legend-item">
+
+                            <span
+                                class="legend-dot icp"
+                            ></span>
+
+                            ICP
+
+                        </div>
+
+
+                        <div class="legend-item">
+
+                            <span
+                                class="legend-dot web"
+                            ></span>
+
+                            Web Development
+
+                        </div>
+
+
+                        <div class="legend-item">
+
+                            <span
+                                class="legend-dot english"
+                            ></span>
+
+                            English
+
+                        </div>
+
+
+                        <div class="legend-item">
+
+                            <span
+                                class="legend-dot maths"
+                            ></span>
+
+                            Maths
+
+                        </div>
+
+
+                        <div class="legend-item">
+
+                            <span
+                                class="legend-dot lab"
+                            ></span>
+
+                            Lab
+
+                        </div>
+
+
+                        <div class="legend-item">
+
+                            <span
+                                class="legend-dot academic"
+                            ></span>
+
+                            Academic
+
+                        </div>
+
+
+                        <div class="legend-item">
+
+                            <span
+                                class="legend-dot lunch"
+                            ></span>
+
+                            Lunch
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PROFILE / CONTACT
+            ================================================== -->
+
+            <section
+                class="personal-profile"
+            >
+
+
+                <div
+                    class="personal-profile-content"
+                >
+
+
+                    <div
+                        class="personal-profile-avatar"
+                    >
+                        GK
+                    </div>
+
+
+                    <div
+                        class="personal-profile-info"
+                    >
+
+
+                        <span class="eyebrow">
+                            CAMPUS VOICE
+                        </span>
+
+
+                        <h2>
+                            Gokul Karpurapu
+                        </h2>
+
+
+                        <p>
+                            Student · SST 2030
+                        </p>
+
+
+                        <div
+                            class="personal-profile-links"
+                        >
+
+
+                            <a
+                                href="mailto:gokulkarpurapu@gmail.com"
+                                class="personal-profile-link"
+                            >
+
+                                <i data-lucide="mail"></i>
+
+                                <span>
+                                    gokulkarpurapu@gmail.com
+                                </span>
+
+                            </a>
+
+
+
+                            <a
+                                href="https://www.linkedin.com/in/gokul-karpurapu-8b234141b/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="personal-profile-link"
+                            >
+
+                                <i data-lucide="linkedin"></i>
+
+                                <span>
+                                    LinkedIn Profile
+                                </span>
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+
+            <footer>
+
+
+                <div>
+
+                    <strong>
+                        CampusVoice
+                    </strong>
+
+                    <span>
+                        Your Campus. Your Language. Your Voice.
+                    </span>
+
+                </div>
+
+
+                <p>
+                    © 2026 Campus Voice · SST 2030
+                </p>
+
+
+            </footer>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     NOTIFICATION PANEL
+========================================================== -->
+
+<div
+    class="notification-panel"
+    id="notificationPanel"
+>
+
+
+    <div class="notification-header">
+
+
+        <div>
+
+            <strong>
+                Notifications
+            </strong>
+
+            <small>
+                Latest campus updates
+            </small>
+
+        </div>
+
+
+        <button
+            id="clearNotifications"
+            type="button"
+        >
+            Clear
+        </button>
+
+
+    </div>
+
+
+
+    <div
+        class="notification-list"
+        id="notificationList"
+    >
+
+
+        <div class="notification-item">
+
+
+            <div
+                class="notification-icon purple"
+            >
+
+                <i data-lucide="calendar"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    New Class Schedule
+                </strong>
+
+                <p>
+                    Your updated timetable is available.
+                </p>
+
+                <small>
+                    Today
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="notification-item">
+
+
+            <div
+                class="notification-icon blue"
+            >
+
+                <i data-lucide="bell"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Campus Announcement
+                </strong>
+
+                <p>
+                    Check the latest campus updates.
+                </p>
+
+                <small>
+                    Yesterday
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="notification-item">
+
+
+            <div
+                class="notification-icon green"
+            >
+
+                <i data-lucide="check-circle"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Assignment Reminder
+                </strong>
+
+                <p>
+                    Don't forget your pending work.
+                </p>
+
+                <small>
+                    2 days ago
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     SETTINGS
+========================================================== -->
+
+<div
+    class="settings-modal"
+    id="settingsModal"
+>
+
+
+    <div class="settings-box">
+
+
+        <button
+            class="settings-close"
+            type="button"
+            onclick="closeSettings()"
+            aria-label="Close settings"
+        >
+            &times;
+        </button>
+
+
+
+        <div class="settings-header">
+
+
+            <span>
+                CAMPUS VOICE
+            </span>
+
+
+            <h2>
+                Settings
+            </h2>
+
+
+            <p>
+                Manage your preferences.
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             APPEARANCE
+        ================================================== -->
+
+        <div class="settings-option">
+
+
+            <div>
+
+                <strong>
+                    Appearance
+                </strong>
+
+                <span>
+                    Switch between light and dark mode.
+                </span>
+
+            </div>
+
+
+            <button
+                class="settings-theme-button"
+                id="settingsThemeToggle"
+                type="button"
+            >
+
+                <i data-lucide="sun-moon"></i>
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             CLASS NOTIFICATION TIMING
+        ================================================== -->
+
+        <div
+            class="settings-option notification-settings-option"
+        >
+
+
+            <div>
+
+                <strong>
+                    Class Notifications
+                </strong>
+
+                <span>
+                    Choose when you want to be reminded
+                    before class.
+                </span>
+
+            </div>
+
+
+            <div
+                class="notification-setting-control"
+            >
+
+
+                <label
+                    for="notificationTiming"
+                    class="notification-timing-label"
+                >
+                    Remind me
+                </label>
+
+
+                <select
+                    id="notificationTiming"
+                    class="notification-timing-select"
+                >
+
+                    <option value="0">
+                        At class start
+                    </option>
+
+                    <option value="5">
+                        5 minutes before
+                    </option>
+
+                    <option
+                        value="10"
+                        selected
+                    >
+                        10 minutes before
+                    </option>
+
+                    <option value="15">
+                        15 minutes before
+                    </option>
+
+                    <option value="30">
+                        30 minutes before
+                    </option>
+
+                    <option value="60">
+                        1 hour before
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             BROWSER NOTIFICATIONS
+        ================================================== -->
+
+        <div class="settings-option">
+
+
+            <div>
+
+                <strong>
+                    Browser Notifications
+                </strong>
+
+                <span>
+                    Allow CampusVoice to show class reminders.
+                </span>
+
+            </div>
+
+
+            <button
+                class="settings-theme-button"
+                type="button"
+                id="settingsNotificationButton"
+            >
+
+                <i data-lucide="bell"></i>
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             CUSTOM NOTIFICATION SOUND
+        ================================================== -->
+
+        <div
+            class="settings-option notification-sound-option"
+        >
+
+
+            <div>
+
+                <strong>
+                    Notification Sound
+                </strong>
+
+
+                <span>
+                    Choose a sound from your device
+                    for class reminders.
+                </span>
+
+
+            </div>
+
+
+
+            <div
+                class="notification-sound-control"
+            >
+
+
+                <!--
+                    This file input opens:
+
+                    Windows/macOS file picker on desktop
+                    Android Files/File Manager on mobile
+                    iOS Files picker on iPhone/iPad
+                -->
+
+                <input
+                    type="file"
+                    id="notificationSoundFile"
+                    accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac"
+                    class="notification-file-input"
+                >
+
+
+                <!--
+                    LABEL is intentionally used instead
+                    of a second JavaScript click handler.
+                -->
+
+                <label
+                    for="notificationSoundFile"
+                    class="settings-sound-button"
+                >
+
+                    <i data-lucide="folder-open"></i>
+
+                    <span>
+                        Choose Sound
+                    </span>
+
+                </label>
+
+
+                <div
+                    class="selected-sound-name"
+                    id="selectedSoundName"
+                >
+                    No custom sound selected
+                </div>
+
+
+                <div
+                    class="notification-sound-actions"
+                >
+
+
+                    <button
+                        type="button"
+                        class="sound-action-button"
+                        id="testNotificationSound"
+                    >
+
+                        <i data-lucide="play"></i>
+
+                        <span>
+                            Test
+                        </span>
+
+                    </button>
+
+
+
+                    <button
+                        type="button"
+                        class="sound-action-button danger"
+                        id="removeNotificationSound"
+                    >
+
+                        <i data-lucide="trash-2"></i>
+
+                        <span>
+                            Remove
+                        </span>
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+<script
+    src="script.js"
+></script>
+
+
+</body>
+
+</html>
